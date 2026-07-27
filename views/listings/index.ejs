@@ -32,6 +32,34 @@
   .tax-info{
     display: none;
   }
+
+  .hero-section{
+    background: linear-gradient(135deg,#f8f9fa,#ffffff);
+    border-radius:20px;
+    padding:60px 20px;
+}
+
+.ai-card{
+    max-width:700px;
+    border-radius:20px;
+}
+
+.ai-card textarea{
+    resize:none;
+    border-radius:15px;
+}
+
+.ai-card textarea:focus{
+    box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+.ai-card button{
+    transition:0.3s;
+}
+
+.ai-card button:hover{
+    transform:scale(1.03);
+}
 </style>
 <!-- <button class="btn btn-outline-primary mb-3 d-lg-none" 
         type="button" 
@@ -41,6 +69,7 @@
         aria-controls="filtersCollapse">
   Toggle Filters
 </button> -->
+
 
     <div id="filters">
     <div class="filter">
@@ -92,6 +121,8 @@
       <label class="form-check-label" for="flexswitchCheckDefault">Display total after Taxes</label>
 </div>
    </div>
+
+
    <div class="row mt-3">
   <% if (listingsCount === 1) { %>
     <!-- Single listing → bigger, centered card -->

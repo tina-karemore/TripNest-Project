@@ -44,6 +44,12 @@ router.get("/search",async(req,res)=>{
     }
 });
 
+// //ai route
+// router.post(
+//     "/ai-search",
+//     wrapAsync(listingController.aiSearch)
+// );
+
 router
 .route("/:id")
 .get(wrapAsync(listingController.showListing))

@@ -1,10 +1,11 @@
 const Listing = require("../models/listing");
+const ai = require("../utils/gemini");
 
 module.exports.index = async (req,res) => {
     const allListings = await Listing.find({});
-    const allCountries = await Listing.distinct("country");
+    // const allCountries = await Listing.distinct("country");
     const listingsCount = allListings.length;  
-    res.render("listings/index.ejs",{allListings,allCountries,listingsCount});
+    res.render("listings/index.ejs",{allListings,listingsCount});
     };
 
 module.exports.renderNewForm = (req,res)=>{
@@ -67,12 +68,6 @@ module.exports.createListing =async(req,res,next)=>{
     filename: req.file.filename,
     };
 }
-//   }  else {
-//     // Otherwise → keep old image
-//     const listing = await Listing.findById(id);
-//     updatedData.image = listing.image;
-//   }
-
 
 
     await Listing.findByIdAndUpdate(id,updatedData);
@@ -87,3 +82,11 @@ module.exports.createListing =async(req,res,next)=>{
     req.flash("success","Listing Deleted!");
     res.redirect("/listings");
  };
+
+//  module.exports.aiSearch = async (req, res) => {
+//     const { query } = req.body;
+
+//     console.log("User Query:", query);
+
+//     res.send(query);
+// };

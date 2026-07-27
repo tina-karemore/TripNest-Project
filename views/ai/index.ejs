@@ -1,0 +1,60 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+.ai-card{
+    width: 550px;
+    height: 550px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ai-card textarea{
+    resize: none;
+    height: 180px;
+}
+
+.ai-card button{
+    border-radius: 30px;
+}
+</style>
+
+<div class="container mt-5">
+
+    <div class="text-center">
+
+        <h1>🌍 AI Power Search</h1>
+
+        <p class="text-muted">
+            Describe your dream vacation and let AI recommend the perfect stay.
+        </p>
+
+    </div>
+
+    <div class="d-flex justify-content-center mt-5">
+    <div class="card shadow-lg p-4 ai-card">
+
+        <form action="/ai" method="POST">
+
+            <textarea
+                class="form-control"
+                name="query"
+                rows="5"
+                placeholder="Example: I want a peaceful beach stay under ₹20,000 for my honeymoon."
+                required></textarea>
+
+            <div class="text-center mt-4">
+
+                <button class="btn btn-dark btn-lg">
+                    ✨ Find My Stay
+                </button>
+
+            </div>
+
+        </form>
+        </div>
+
+    </div>
+
+</div>
