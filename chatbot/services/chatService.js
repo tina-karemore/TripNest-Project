@@ -3,7 +3,7 @@ const ai = require("../../utils/gemini");
 const retrieveRelevantChunks = require("./retrievalService");
 const buildPrompt = require("./promptBuilder");
 const classifyIntent = require("./intentClassifier");
-const recommendTravel = require("./travelService");
+const recommendTravel = require("./travelservice");
 const {
     addMessage,
     getRecentMessages
