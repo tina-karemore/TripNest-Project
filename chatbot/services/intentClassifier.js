@@ -2,7 +2,6 @@ async function classifyIntent(question) {
 
     const text = question.toLowerCase();
 
-
     const travelKeywords = [
         "hotel",
         "stay",
@@ -26,19 +25,25 @@ async function classifyIntent(question) {
 
 
     const platformKeywords = [
-        "login",
-        "signup",
-        "sign up",
-        "account",
-        "listing",
-        "review",
-        "cancel",
-        "refund",
-        "payment",
-        "website",
-        "tripnest",
-        "profile"
-    ];
+
+          "login",
+          "log in",
+          "register",
+          "registration",
+          "signup",
+          "sign up",
+          "create account",
+          "account",
+          "forgot password",
+          "reset password",
+          "payment",
+          "refund",
+          "cancel",
+          "profile",
+          "listing",
+          "review"
+];
+    
 
 
     for (let word of travelKeywords) {
