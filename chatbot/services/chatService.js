@@ -8,7 +8,7 @@ const {
     addMessage,
     getRecentMessages
 } = require("./memoryService");
-const guardrail = require("./guardrailService");
+const guardrail = require("./guardrailservice");
 
 async function chat(userId , question) {
     
