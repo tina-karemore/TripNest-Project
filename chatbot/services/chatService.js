@@ -8,6 +8,7 @@ const {
     addMessage,
     getRecentMessages
 } = require("./memoryService");
+const guardrail = require("./guardrailService");
 
 async function chat(userId , question) {
     
@@ -16,6 +17,19 @@ async function chat(userId , question) {
     const conversationHistory = history
         .map(msg => `${msg.role}: ${msg.content}`)
         .join("\n");
+   
+const decision = await guardrail(question);
+
+if (decision === "BLOCK") {
+
+    const answer =
+        "Sorry! I can only answer questions related to TripNest, travel recommendations, and the TripNest platform.";
+
+    await addMessage(userId, "assistant", answer);
+
+    return answer;
+}
+   //Intent classification
     const intent = await classifyIntent(question);
 
     if (intent === "TRAVEL") {
