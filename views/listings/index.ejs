@@ -61,66 +61,51 @@
     transform:scale(1.03);
 }
 </style>
-<!-- <button class="btn btn-outline-primary mb-3 d-lg-none" 
-        type="button" 
-        data-bs-toggle="collapse" 
-        data-bs-target="#filtersCollapse" 
-        aria-expanded="false" 
-        aria-controls="filtersCollapse">
-  Toggle Filters
-</button> -->
-
 
     <div id="filters">
-    <div class="filter">
-      <div><i class="fa-solid fa-fire"></i></div>
-      <p>Trending</p>
+
+    <a href="/listings/category/Trending" class="filter">
+        <div><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+    </a>
+
+    <a href="/listings/category/Rooms" class="filter">
+        <div><i class="fa-solid fa-bed"></i></div>
+        <p>Rooms</p>
+    </a>
+
+    <a href="/listings/category/Iconic%20cities" class="filter">
+        <div><i class="fa-solid fa-mountain-city"></i></div>
+        <p>Iconic cities</p>
+    </a>
+
+    <a href="/listings/category/Beaches" class="filter">
+        <div><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beaches</p>
+    </a>
+
+    <a href="/listings/category/Amazing%20pools" class="filter">
+        <div><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing pools</p>
+    </a>
+
+    <a href="/listings/category/Camping" class="filter">
+        <div><i class="fa-solid fa-campground"></i></div>
+        <p>Camping</p>
+    </a>
+
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+            <input class="form-check-input" type="checkbox"
+                role="switch" id="flexswitchCheckDefault">
+            <label class="form-check-label"
+                for="flexswitchCheckDefault">
+                Display total after Taxes
+            </label>
+        </div>
     </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-bed"></i></div>
-      <p>Rooms</p>
-    </div>
-    <div class="filter">
-      <div><i  class="fa-solid fa-mountain-city"></i></div>
-      <p>Iconic cities</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-chess"></i></div>
-      <p>Castles</p>
-    </div>
-    <div class="filter">
-      <div><i class="fa-solid fa-umbrella-beach"></i></i></div>
-      <p>beaches</p>
-    </div>
-     <div class="filter">
-     <div><i class="fa-solid fa-person-swimming"></i>
-      </div>
-      <p>Amazing pools</p>
-    </div>
-     <div class="filter">
-      <div>
-      <i class="fa-solid fa-campground"></i>
-      </div>
-      <p>Camping</p>
-    </div>
-    <div class="filter">
-      <div>
-     <i class="fa-solid fa-tractor"></i>
-      </div>
-      <p>Farms</p>
-    </div>
-      <div class="filter">
-        <div>
-     <i class="fa-solid fa-snowflake"></i>
-     </div>
-      <p>Arctic</p>
-    </div>
-    <div class="tax-toggle">   
-      <div class="form-check-reverse form-switch">
-      <input class="form-check-input" type="checkbox" role="switch" id="flexswitchCheckDefault">
-      <label class="form-check-label" for="flexswitchCheckDefault">Display total after Taxes</label>
+
 </div>
-   </div>
 
 
    <div class="row mt-3">
@@ -136,8 +121,11 @@
         <div class="card-body">
           <p class="card-text">
             <b><%= allListings[0].title %></b> <br/>
-            &#8377;<%= allListings[0].price.toLocaleString("en-IN")%> /night
-            <i class="tax-info">&nbsp; &nbsp; +18% GST</i>
+            <span class="price-value"
+            data-base-price="<%= allListings[0].price %>">
+            &#8377;<%= allListings[0].price.toLocaleString("en-IN") %>
+           </span>
+          /night
           </p>
         </div>
       </div>
@@ -157,8 +145,11 @@
      <div class="card-body">
      <p class="card-text">
         <b><%= listing.title %></b> <br/>
-        &#8377;<%= listing.price.toLocaleString("en-IN")%> /night
-        <i class="tax-info">&nbsp; &nbsp; +18 GST  </i>
+        <span class="price-value"
+      data-base-price="<%= listing.price %>">
+      &#8377;<%= listing.price.toLocaleString("en-IN") %>
+       </span>
+       /night
     </p>
   </div>
 </div>
@@ -169,16 +160,22 @@
 </div>
 
 <script>
-  let taxSwitch = document.getElementById("flexswitchCheckDefault");
-  taxSwitch.addEventListener("click",()=>{
-    let taxInfo = document.getElementsByClassName("tax-info");
-    for(info of taxInfo){
-      if(info.style.display != "inline"){
-          info.style.display = "inline"
-      }else{
-         info.style.display = "none";
-      }
-    }
-  });
+    let taxSwitch = document.getElementById("flexswitchCheckDefault");
+
+    taxSwitch.addEventListener("change", () => {
+        let prices = document.querySelectorAll(".price-value");
+
+        prices.forEach((price) => {
+            let basePrice = Number(price.dataset.basePrice);
+
+            let gstRate = basePrice <= 7500 ? 0.05 : 0.18;
+
+            let finalPrice = taxSwitch.checked
+                ? basePrice + (basePrice * gstRate)
+                : basePrice;
+
+            price.innerText = "₹" + finalPrice.toLocaleString("en-IN");
+        });
+    });
 </script>
     

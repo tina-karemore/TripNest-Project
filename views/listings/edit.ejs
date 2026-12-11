@@ -53,6 +53,29 @@
             required/>
              <div class="invalid-feedback">Please enter the location!</div> 
         </div>
+
+        <div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+
+    <select name="listing[category]" id="category"
+        class="form-select" required>
+
+        <option value="">Choose a category</option>
+
+        <option value="Trending" <%= listing.category === "Trending" ? "selected" : "" %>>Trending</option>
+
+        <option value="Rooms" <%= listing.category === "Rooms" ? "selected" : "" %>>Rooms</option>
+
+        <option value="Iconic cities" <%= listing.category === "Iconic cities" ? "selected" : "" %>>Iconic cities</option>
+
+        <option value="Beaches" <%= listing.category === "Beaches" ? "selected" : "" %>>Beaches</option>
+
+        <option value="Amazing pools" <%= listing.category === "Amazing pools" ? "selected" : "" %>>Amazing pools</option>
+
+        <option value="Camping" <%= listing.category === "Camping" ? "selected" : "" %>>Camping</option>
+
+    </select>
+    </div>
         <br/><br/>
         <button class="btn btn-dark edit-btn mt-3">Edit</button>
     </form>

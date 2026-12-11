@@ -28,7 +28,11 @@
     </button>
     <div class="navbar-nav ms-auto">
       <form class="d-flex" role="search" action="/listings/search" method="GET">
-      <select name="country" class="form-control me-2 search-inp" required>
+      <select 
+      name="country" 
+      class="form-control me-2 search-inp"
+      required
+      onchange="this.form.submit()">
         <option value="">Select a country</option>
         <% allCountries.forEach(function(c){ %>
         <option value="<%= c %>"><%= c %></option>
@@ -40,14 +44,12 @@
     </div>
     <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
       <div class="navbar-nav">
-        <a class="nav-link" href="/listings">Explore</a>
         <a class="nav-link" href="/ai">
     ✨ AI Power Search
   </a>
       </div>
-
       <div class="navbar-nav ms-auto">
-      <a class="nav-link" href="/listings/new">Airbnb your home</a>
+      <a class="nav-link" href="/listings/new">List Your Stay</a>
         <% if(!currUser){ %>
             <a class="nav-link " href="/signup"><b>Sign up</b></a>
             <a class="nav-link" href="/login"><b>Log in</b></a>

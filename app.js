@@ -97,9 +97,11 @@ app.use(async (req, res, next) => {
 app.get("/", (req, res) => {
     res.redirect("/listings");
 });
+app.get("/privacy", (req, res) => {
+    res.render("privacy.ejs");
+});
 
 app.use("/chat", chatRouter);
-
 app.use("/listings",listingRouter);
 app.use("/listings/:id/reviews",reviewRouter);
 app.use("/", userRouter);
@@ -113,7 +115,6 @@ app.use((err,req,res,next)=>{
   let {statusCode=500,message="Something went wrong!"} = err;
    res.status(statusCode).render("error.ejs",{message});
 });
-
 
 app.listen(8080,()=>{
     console.log("server is listening to port 8080");

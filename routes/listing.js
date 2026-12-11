@@ -8,7 +8,6 @@ const multer  = require('multer');
 const {storage} = require("../cloudConfig.js");
 const upload = multer({ storage });
 
-
 router
 .route("/")
 .get(wrapAsync(listingController.index))
@@ -18,13 +17,9 @@ router
     validateListing,
     wrapAsync(listingController.createListing)
 );
-// .post(upload.single('listing[image]'),(req,res)=>{
-//     res.send(req.file);
-// })
 
 //New Route
 router.get("/new",isLoggedIn,listingController.renderNewForm);
-
 
 //Search route
 router.get("/search",async(req,res)=>{
@@ -44,12 +39,21 @@ router.get("/search",async(req,res)=>{
     }
 });
 
-// //ai route
-// router.post(
-//     "/ai-search",
-//     wrapAsync(listingController.aiSearch)
-// );
+// Category Filter Route
+router.get("/category/:category", wrapAsync(async (req, res) => {
+    const { category } = req.params;
 
+    const allListings = await Listing.find({ category });
+
+    const listingsCount = allListings.length;
+
+    res.render("listings/index.ejs", {
+        allListings,
+        listingsCount
+    });
+}));
+
+//Show one listing
 router
 .route("/:id")
 .get(wrapAsync(listingController.showListing))
@@ -65,8 +69,7 @@ router
     isOwner,
    wrapAsync(listingController.destroyListing));
 
-
- //Edit Route
+//Edit Route
 router.get("/:id/edit",
     isLoggedIn,
     isOwner,

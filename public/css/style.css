@@ -128,4 +128,22 @@ body{
     padding-right: 0;
   }
 
+#filters .filter {
+    text-decoration: none;
+    color: #222;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
 
+#filters .filter p {
+    color: #222;
+    margin-bottom: 0;
+}
+
+#filters .filter:hover {
+    opacity: 1;
+    border-bottom: 2px solid #222;
+}
